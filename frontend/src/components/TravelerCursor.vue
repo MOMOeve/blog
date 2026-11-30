@@ -33,8 +33,8 @@ function leave() {
 }
 
 function animate() {
-  x.value += (targetX - x.value) * 0.22
-  y.value += (targetY - y.value) * 0.22
+  x.value += (targetX - x.value) * 0.55
+  y.value += (targetY - y.value) * 0.55
   frame = window.requestAnimationFrame(animate)
 }
 
