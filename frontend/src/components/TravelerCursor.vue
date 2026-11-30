@@ -24,7 +24,11 @@ function move(event: MouseEvent) {
   if (idleTimer) window.clearTimeout(idleTimer)
   idleTimer = window.setTimeout(() => { moving.value = false }, 140)
   const target = event.target as HTMLElement | null
-  active.value = Boolean(target?.closest('a, button, [role="button"], input, textarea, select'))
+  active.value = Boolean(
+    target?.closest(
+      'a, button, [role="button"], input, textarea, select, label[for], summary, .grid-card, .list-row, .card-hover, .card, .featured, .filter-btn, .photo-card',
+    ),
+  )
 }
 
 function leave() {

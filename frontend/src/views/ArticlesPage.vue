@@ -341,7 +341,15 @@ function goToPage(page: number) {
       </div>
 
       <div v-else-if="viewMode === 'grid'" class="articles__grid">
-        <article v-for="post in filtered" :key="post.id" class="grid-card" @click="push(paths.article(post.slug || post.id))">
+        <article
+          v-for="post in filtered"
+          :key="post.id"
+          class="grid-card"
+          role="button"
+          tabindex="0"
+          @click="push(paths.article(post.slug || post.id))"
+          @keydown.enter.prevent="push(paths.article(post.slug || post.id))"
+        >
           <div class="grid-card__media">
             <MediaCover :src="post.img" :alt="post.title" :label="post.title" :seed="post.id" />
             <span class="font-body">{{ post.category }}</span>
@@ -359,7 +367,15 @@ function goToPage(page: number) {
       </div>
 
       <div v-else class="articles__list">
-        <article v-for="post in filtered" :key="post.id" class="list-row" @click="push(paths.article(post.slug || post.id))">
+        <article
+          v-for="post in filtered"
+          :key="post.id"
+          class="list-row"
+          role="button"
+          tabindex="0"
+          @click="push(paths.article(post.slug || post.id))"
+          @keydown.enter.prevent="push(paths.article(post.slug || post.id))"
+        >
           <div class="list-row__thumb">
             <MediaCover :src="post.img" :alt="post.title" :label="post.title" :seed="post.id" />
           </div>

@@ -20,7 +20,14 @@ function truncate(text: string, len: number) {
 </script>
 
 <template>
-  <article v-if="featured" class="featured card-hover" @click="emit('select', post)">
+  <article
+    v-if="featured"
+    class="featured card-hover"
+    role="button"
+    tabindex="0"
+    @click="emit('select', post)"
+    @keydown.enter.prevent="emit('select', post)"
+  >
     <div class="featured__grid">
       <div class="img-overlay featured__media">
         <MediaCover :src="post.img" :alt="post.title" :label="post.title" :seed="post.id" />
@@ -51,7 +58,14 @@ function truncate(text: string, len: number) {
     </div>
   </article>
 
-  <article v-else class="card card-hover" @click="emit('select', post)">
+  <article
+    v-else
+    class="card card-hover"
+    role="button"
+    tabindex="0"
+    @click="emit('select', post)"
+    @keydown.enter.prevent="emit('select', post)"
+  >
     <div class="img-overlay card__media">
       <MediaCover :src="post.img" :alt="post.title" :label="post.title" :seed="post.id" />
       <div class="card__badge">

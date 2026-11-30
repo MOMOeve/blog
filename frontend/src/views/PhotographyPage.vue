@@ -255,7 +255,10 @@ watch(activeCategory, () => {
           v-for="photo in filtered"
           :key="photo.id"
           class="photo-card"
+          role="button"
+          tabindex="0"
           @click="lightboxPhoto = photo"
+          @keydown.enter.prevent="lightboxPhoto = photo"
         >
           <div class="photo-card__media" :class="photo.aspect">
             <MediaCover :src="photo.img" :alt="photo.title" :label="photo.title" :seed="photo.id" />

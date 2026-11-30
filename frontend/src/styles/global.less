@@ -21,12 +21,40 @@ body,
 }
 
 @media (hover: hover) and (pointer: fine) {
+  /* 空白处隐藏系统指针，交给旅人光标；可点区域仍显示手指 */
   body:has(.traveler-cursor) { cursor: none; }
-  body:has(.traveler-cursor) button,
-  body:has(.traveler-cursor) a,
-  body:has(.traveler-cursor) input,
-  body:has(.traveler-cursor) textarea,
-  body:has(.traveler-cursor) select { cursor: none; }
+
+  body:has(.traveler-cursor) :is(
+    a,
+    button,
+    [role='button'],
+    input,
+    textarea,
+    select,
+    label[for],
+    summary,
+    .grid-card,
+    .list-row,
+    .card-hover,
+    .card,
+    .featured,
+    .filter-btn,
+    .photo-card
+  ),
+  body:has(.traveler-cursor) :is(
+    a,
+    button,
+    [role='button'],
+    .grid-card,
+    .list-row,
+    .card-hover,
+    .card,
+    .featured,
+    .filter-btn,
+    .photo-card
+  ) * {
+    cursor: pointer;
+  }
 }
 
 body {
